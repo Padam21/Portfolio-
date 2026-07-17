@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html {
+    background-color: var(--color-void);
+    color: var(--color-cream);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-signal);
+    color: var(--color-cream);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-cream);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+
+  /* Shared moon geometry — the stage and every section derive ring sizes
+     and orbit radii from these, so fixed moon and scrolling content align. */
+  :root {
+    --moon-d: clamp(15rem, 44vmin, 34rem);
+    --moon-cx: 50%;
+    --moon-cy: 36%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* Uppercase wide-tracked label — the observatory's utility voice */
+  .obs-label {
+    font-family: var(--font-sans);
+    font-size: var(--text-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  /* Mono micro-annotation — coordinates, ids, ticks */
+  .obs-micro {
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: var(--tracking-micro);
+    text-transform: uppercase;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    padding: 0.5rem 1rem;
+    background: var(--color-void-raised);
+    border: 1px solid var(--color-gray-deep);
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus-visible {
+    transform: translateY(0);
+  }
+}
+
+/* Idle observatory motion — all gated behind motion preference */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes orbit-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes orbit-spin-reverse {
+    to {
+      transform: rotate(-360deg);
+    }
+  }
+
+  @keyframes star-twinkle {
+    0%,
+    100% {
+      opacity: 0.9;
+    }
+    50% {
+      opacity: 0.25;
+    }
+  }
+
+  .animate-orbit-slow {
+    animation: orbit-spin 320s linear infinite;
+    transform-origin: center;
+  }
+
+  .animate-orbit-mid {
+    animation: orbit-spin 240s linear infinite;
+    transform-origin: center;
+  }
+
+  .animate-orbit-counter {
+    animation: orbit-spin-reverse 320s linear infinite;
+    transform-origin: center;
+  }
+
+  .animate-twinkle {
+    animation: star-twinkle 6s ease-in-out infinite;
+  }
+}

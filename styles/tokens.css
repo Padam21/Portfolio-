@@ -1,0 +1,64 @@
+/*
+ * Padam Gohel — Lunar Observatory design tokens.
+ * Single source of truth for the visual language (Tailwind v4 @theme).
+ *
+ * Contrast guardrails (against --color-void):
+ *   cream      ~13.9:1  — primary text, any size
+ *   gray-warm   ~6.6:1  — secondary text, any size
+ *   gray-deep   ~3.2:1  — DECORATIVE ONLY: strokes, ticks, rules. Never body text.
+ *   signal      ~2.8:1  — red accent: dots, strokes, arrows, text >= 24px only.
+ */
+@theme {
+  --color-*: initial;
+
+  /* Observatory palette */
+  --color-void: #0d0b09;
+  --color-void-raised: #14110e;
+  --color-cream: #ece6da;
+  --color-gray-warm: #a8a199;
+  --color-gray-deep: #6f6a65;
+  --color-signal: #a34040;
+  /* Lighter signal for SMALL informational text (form errors): ~4.6:1, passes AA.
+     The deep #a34040 stays reserved for decorative marks and large accents. */
+  --color-signal-text: #c25b5b;
+
+  /* Type families (populated by next/font variables on <html>) */
+  --font-display: var(--font-display), "Cormorant Garamond", serif;
+  --font-sans: var(--font-sans), "Archivo", sans-serif;
+  --font-mono: var(--font-mono), "IBM Plex Mono", monospace;
+
+  /* Fluid type scale (375px -> 2560px) */
+  --text-micro: 0.625rem;
+  --text-micro--line-height: 1.5;
+  --text-label: clamp(0.6875rem, 0.65rem + 0.15vw, 0.8125rem);
+  --text-label--line-height: 1.5;
+  --text-body: clamp(0.9375rem, 0.9rem + 0.2vw, 1.125rem);
+  --text-body--line-height: 1.7;
+  --text-heading: clamp(1.75rem, 1.4rem + 1.8vw, 3.5rem);
+  --text-heading--line-height: 1.15;
+  --text-display: clamp(3.25rem, 1.25rem + 8vw, 9.5rem);
+  --text-display--line-height: 1.05;
+
+  /* Letter spacing */
+  --tracking-display: 0.18em;
+  --tracking-label: 0.28em;
+  --tracking-micro: 0.12em;
+
+  /* Section rhythm */
+  --spacing-section-pad: clamp(4rem, 8vh, 9rem);
+  --spacing-rail: clamp(1.25rem, 3vw, 4rem);
+
+  /* Motion */
+  --ease-observatory: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-reveal: 900ms;
+
+  --breakpoint-3xl: 120rem;
+}
+
+/* Stroke weights — plain custom properties (used by SVG primitives, not utilities) */
+:root {
+  --stroke-hairline: 0.5px;
+  --stroke-thin: 0.75px;
+  --stroke-base: 1px;
+  --stroke-emphasis: 1.5px;
+}
