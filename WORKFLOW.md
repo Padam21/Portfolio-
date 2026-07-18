@@ -15,7 +15,7 @@ Open a terminal in this folder and run:
 npm run dev
 ```
 
-Then open **http://localhost:3000** in the browser. This is a private preview that only I can see.
+Then open **:3000http://localhost** in the browser. This is a private preview that only I can see.
 Leave this running while I work. When I'm done for the day, press **Ctrl + C** in the terminal to stop it.
 
 ## 2. Make changes and see them instantly
@@ -77,3 +77,4 @@ git push               → 🚀 publishes to the live site (~1 min)
 
 - `.env.local` holds my private keys (like the contact-form email key). It's ignored by Git on purpose — it never gets uploaded. Editing it requires restarting `npm run dev` to take effect.
 - If `localhost:3000` looks broken after an edit, check the terminal running `npm run dev` for a red error message — it usually points to the exact file and line.
+- **Never run `npm run build` while `npm run dev` is running** — they share the `.next` folder and the build corrupts the dev server (page can go completely black). If it happens: stop the dev server (Ctrl+C), delete the `.next` folder, and run `npm run dev` again.
