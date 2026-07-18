@@ -1,5 +1,10 @@
 import type { NextConfig } from "next";
 
+// Next.js dev mode (Fast Refresh / HMR) compiles with eval, so it needs
+// 'unsafe-eval'. Production never does — keep it out of the deployed CSP.
+const isDev = process.env.NODE_ENV === "development";
+const scriptSrc = `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`;
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -22,7 +27,7 @@ const nextConfig: NextConfig = {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline'",
+              scriptSrc,
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: blob:",
               "font-src 'self'",
