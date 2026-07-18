@@ -1,11 +1,10 @@
-import { Reveal } from "@/animations/Reveal";
 import { CoordinateLabel } from "@/components/observatory/CoordinateLabel";
 import { OrbitNode } from "@/components/observatory/OrbitNode";
 import { OrbitRing } from "@/components/observatory/OrbitRing";
 import { Crosshair } from "@/components/observatory/marks";
 import { polarPercent } from "@/lib/observatory/polar";
-import { TagRow } from "@/components/ui/TagRow";
 import { site } from "@/lib/content/site";
+import { HeroWordmark } from "./home/HeroWordmark";
 
 /** Hero: the moon under observation, wordmark beneath, telemetry in the margins. */
 export function HomeSection() {
@@ -60,36 +59,8 @@ export function HomeSection() {
         <CoordinateLabel value={site.coordinates.designation} align="right" />
       </div>
 
-      {/* Wordmark block */}
-      <Reveal className="relative z-10 mt-auto flex flex-col items-center gap-6 px-6 pb-[7svh] text-center md:gap-8">
-        <h1
-          className="font-display text-display text-cream leading-none font-medium"
-          style={{
-            letterSpacing: "var(--tracking-display)",
-            textIndent: "var(--tracking-display)",
-          }}
-        >
-          {site.wordmark}
-        </h1>
-        <p
-          className="obs-label text-gray-warm"
-          style={{ letterSpacing: "0.5em", textIndent: "0.5em" }}
-        >
-          {site.role}
-        </p>
-        <TagRow tags={site.tags} />
-        <a
-          href="#work"
-          className="obs-micro text-gray-warm hover:text-cream mt-2 flex flex-col items-center gap-2 transition-colors duration-300"
-        >
-          <span
-            aria-hidden="true"
-            className="bg-signal size-[3px] rounded-full"
-          />
-          <span aria-hidden="true" className="bg-gray-deep block h-6 w-px" />
-          Scroll
-        </a>
-      </Reveal>
+      {/* Wordmark block — masked-rise reveal on load */}
+      <HeroWordmark />
     </section>
   );
 }
