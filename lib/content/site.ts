@@ -17,13 +17,13 @@ export const site = {
     lon: "77.1726° E",
     designation: "LX - 2187",
   },
-  email: "hello@flmotion.com",
+  email: "pgohel.designer@gmail.com",
   location: "Ahmedabad, India",
   socials: [
     {
       label: "Behance",
-      handle: "@flmotionae",
-      href: "https://www.behance.net/flmotionae",
+      handle: "Behance",
+      href: "https://www.behance.net/gallery/249437185/Motion-focused-on-dynamic-transitions-motion-flow",
       icon: "behance",
     },
     {
@@ -34,8 +34,8 @@ export const site = {
     },
     {
       label: "Email",
-      handle: "hello@flmotion.com",
-      href: "mailto:hello@flmotion.com",
+      handle: "pgohel.designer@gmail.com",
+      href: "mailto:pgohel.designer@gmail.com",
       icon: "email",
     },
   ],
