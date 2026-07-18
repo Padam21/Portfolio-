@@ -1,0 +1,79 @@
+# How I work on this site
+
+My everyday loop: **make changes on my laptop → preview them locally → publish only when I `git push`.**
+Nothing I do reaches the public site until I push.
+
+Live site: https://portfolio-delta-vert-14.vercel.app
+
+---
+
+## 1. Start working (preview mode)
+
+Open a terminal in this folder and run:
+
+```bash
+npm run dev
+```
+
+Then open **http://localhost:3000** in the browser. This is a private preview that only I can see.
+Leave this running while I work. When I'm done for the day, press **Ctrl + C** in the terminal to stop it.
+
+## 2. Make changes and see them instantly
+
+Edit any file and **save**. The browser at localhost:3000 updates by itself within a second — no restart needed.
+
+Common things to edit:
+- **My text** (name, links, projects, bio): files in `lib/content/`
+- **Colors / fonts / sizes**: `styles/tokens.css`
+- **A section's layout**: the matching file in `sections/`
+
+Nothing here is public yet. I can experiment freely.
+
+## 3. Save my progress on the laptop (not live)
+
+When I'm happy with a chunk of work:
+
+```bash
+git add -A
+git commit -m "short note about what I changed"
+```
+
+This saves a checkpoint **on my laptop only**. The public site still shows the old version. I can commit as many times as I want.
+
+## 4. Publish (this is the ONLY step that goes live)
+
+When I'm ready for the world to see it:
+
+```bash
+git push
+```
+
+That's it. Vercel notices the push and rebuilds automatically; the live site updates in about a minute.
+
+---
+
+## The whole loop at a glance
+
+```
+npm run dev            → preview at localhost:3000 (private)
+edit + save            → browser refreshes itself
+git add -A
+git commit -m "..."    → checkpoint on my laptop, STILL not live
+git push               → 🚀 publishes to the live site (~1 min)
+```
+
+## Handy commands
+
+| I want to… | Command |
+|---|---|
+| Start the local preview | `npm run dev` |
+| Stop the local preview | `Ctrl + C` in that terminal |
+| See what I've changed | `git status` |
+| Save a checkpoint | `git add -A` then `git commit -m "..."` |
+| Publish to the live site | `git push` |
+| See my checkpoints | `git log --oneline` |
+
+## Notes
+
+- `.env.local` holds my private keys (like the contact-form email key). It's ignored by Git on purpose — it never gets uploaded. Editing it requires restarting `npm run dev` to take effect.
+- If `localhost:3000` looks broken after an edit, check the terminal running `npm run dev` for a red error message — it usually points to the exact file and line.
