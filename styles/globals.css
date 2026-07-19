@@ -6,8 +6,16 @@
     background-color: var(--color-void);
     color: var(--color-cream);
     scroll-behavior: smooth;
+    /* Gentle assist only: when a scroll stops NEAR a section boundary the page
+       settles the last bit so section + moon land perfectly aligned. Free
+       scrolling elsewhere stays free (never `mandatory`). */
+    scroll-snap-type: y proximity;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+
+  section[id] {
+    scroll-snap-align: start;
   }
 
   body {

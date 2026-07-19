@@ -2,6 +2,7 @@
 
 import { m } from "motion/react";
 import { useMoonKeyframes } from "@/hooks/useMoonKeyframes";
+import { useMoonParallax } from "@/hooks/useMoonParallax";
 import { MoonImage } from "./MoonImage";
 
 /**
@@ -14,6 +15,9 @@ import { MoonImage } from "./MoonImage";
  */
 export function MoonStage() {
   const { x, y, scale, opacity } = useMoonKeyframes();
+  // Cursor-velocity drift, composed inside the scroll transform so the two
+  // motions stay independent; eases home when the mouse rests (idle lock).
+  const { px, py } = useMoonParallax();
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
@@ -29,7 +33,9 @@ export function MoonStage() {
             willChange: "transform",
           }}
         >
-          <MoonImage />
+          <m.div style={{ x: px, y: py }} className="h-full w-full">
+            <MoonImage />
+          </m.div>
         </m.div>
       </div>
     </div>
