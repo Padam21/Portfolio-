@@ -1,3 +1,4 @@
+import { RadiateFade, RadiateGroup, RadiateItem } from "@/animations/Radiate";
 import { OrbitNode } from "@/components/observatory/OrbitNode";
 import { OrbitRing } from "@/components/observatory/OrbitRing";
 import {
@@ -23,12 +24,12 @@ const flare: Record<Octant, React.CSSProperties> = {
  */
 export function DisciplineRing() {
   return (
-    <div
+    <RadiateGroup
       className="absolute inset-0 hidden lg:block"
       style={{ "--acx": "56%", "--acy": "50%" } as React.CSSProperties}
     >
-      <div
-        aria-hidden="true"
+      <RadiateFade
+        aria-hidden
         className="pointer-events-none absolute"
         style={{
           left: "var(--acx)",
@@ -39,15 +40,18 @@ export function DisciplineRing() {
         }}
       >
         <OrbitRing variant="dotted" opacity={0.6} />
-      </div>
+      </RadiateFade>
 
       <ul className="absolute inset-0">
         {disciplines.map((d) => {
           const { x, y } = polarToCartesian(d.angle, 1);
           const oct = octantOf(d.angle);
           return (
-            <li
+            <RadiateItem
+              as="li"
               key={d.label}
+              angle={d.angle}
+              radius={RING}
               className="absolute size-0"
               style={{
                 left: `calc(var(--acx) + ${x.toFixed(4)} * var(--moon-d) / 2 * ${RING})`,
@@ -80,10 +84,10 @@ export function DisciplineRing() {
                   }`}
                 />
               </div>
-            </li>
+            </RadiateItem>
           );
         })}
       </ul>
-    </div>
+    </RadiateGroup>
   );
 }

@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
+import { projects } from "@/lib/content/projects";
 import { site } from "@/lib/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Future case-study routes (/work/[slug]) append here.
   return [
     {
       url: site.url,
@@ -10,5 +10,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    ...projects.map((p) => ({
+      url: `${site.url}/work/${p.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "yearly" as const,
+      priority: 0.7,
+    })),
   ];
 }

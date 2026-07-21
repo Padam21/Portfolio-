@@ -44,6 +44,20 @@
     --moon-cy: 36%;
   }
 
+  /* While the section pager is active (desktop, motion-safe) it locks rest
+     positions to section stops itself; proximity snap would fight the glide
+     and tug the footer stop back to Contact's snap point. */
+  html[data-paging] {
+    scroll-snap-type: none;
+  }
+
+  /* Page loaded mid-scroll (restoration/#hash): keep the server-rendered
+     moon hidden until the springs stand at the correct position, so it never
+     flashes at the home anchor. See moonHoldScript in app/layout.tsx. */
+  html[data-moon-hold]:not([data-moon-ready]) [data-moon-stage] {
+    visibility: hidden;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;

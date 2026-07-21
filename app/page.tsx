@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { NavBar } from "@/components/layout/NavBar";
 import { SideRailScroll, SideRailSocial } from "@/components/layout/SideRails";
 import { MoonStage } from "@/components/moon/MoonStage";
+import { ScrollPager } from "@/components/ScrollPager";
 import { AboutSection } from "@/sections/AboutSection";
 import { ContactSection } from "@/sections/ContactSection";
 import { HomeSection } from "@/sections/HomeSection";
@@ -17,9 +18,10 @@ export default function Page() {
       <MoonStage />
       <GrainOverlay />
       <NavBar />
+      <ScrollPager />
       <SideRailSocial />
       <SideRailScroll />
-      <main className="relative">
+      <main id="content" className="relative">
         <HomeSection />
         <WorkSection />
         <AboutSection />

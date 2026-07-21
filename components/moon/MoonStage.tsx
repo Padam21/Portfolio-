@@ -20,7 +20,11 @@ export function MoonStage() {
   const { px, py } = useMoonParallax();
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
+    <div
+      aria-hidden="true"
+      data-moon-stage
+      className="pointer-events-none fixed inset-0 z-0"
+    >
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
         <m.div
           style={{
